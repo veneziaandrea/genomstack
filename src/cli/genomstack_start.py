@@ -28,6 +28,7 @@ def main() -> int:
     try:
         ## initialize the GenoM runtime
         runner.run('h2 end > /dev/null 2>&1', check=False)
+        runner.run('rm -f /tmp/pty-* > /dev/null 2>&1', check=False) # cleaning up any leftover terminal
         runner.run('h2 init', check=False, wait=delay)
         runner.start('genomixd', 'genomixd', wait=delay)
 
@@ -53,7 +54,8 @@ def main() -> int:
         ## force cleanup after normal or exceptional exit
         runner.kill_all()
         runner.run('h2 end', check=False)
-        runner.run(f'rm ~/.*.pid-* > /dev/null 2>&1', check=False)
+        runner.run(f'rm ~/.*.pid-* > /dev/null 2>&1', check=False)      # cleaning up any leftover pid files
+        runner.run('rm -f /tmp/pty-* > /dev/null 2>&1', check=False)    # cleaning up any leftover terminal
 
     return 0
 
