@@ -36,7 +36,7 @@ def main() -> int:
     commands = []
     commands.append(shlex.join([sys.executable, str(launchfile), str(config_dir), *args.launch_args]))
 
-    runner = LocalRunner(workspace=cfg.root, setup=cfg.setup)
+    runner = LocalRunner(workspace=cfg.root, setup=[*cfg.setup, f'export GENOMSTACK_CONFIG={shlex.quote(args.config)}'])
 
     try:
         runner.start('ros2', commands)
